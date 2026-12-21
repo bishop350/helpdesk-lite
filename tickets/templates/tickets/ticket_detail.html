@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Ticket Details | HelpDesk Lite{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Ticket Details</h1>
+    <p>Review the information and progress of your support request.</p>
+</div>
+
+<div class="card">
+
+    <h2>{{ ticket.title }}</h2>
+
+    <hr>
+
+    <p><strong>Ticket ID:</strong> #{{ ticket.id }}</p>
+
+    <p><strong>Description:</strong></p>
+    <p>{{ ticket.description|linebreaks }}</p>
+
+    <p><strong>Category:</strong> {{ ticket.category|title }}</p>
+
+    <p><strong>Priority:</strong> {{ ticket.priority|title }}</p>
+
+    <p><strong>Status:</strong> {{ ticket.status|title }}</p>
+
+    <p><strong>Submitted By:</strong> {{ ticket.created_by.username }}</p>
+
+    <p>
+        <strong>Assigned Technician:</strong>
+        {% if ticket.assigned_to %}
+            {{ ticket.assigned_to.username }}
+        {% else %}
+            Not yet assigned
+        {% endif %}
+    </p>
+
+    <p><strong>Date Submitted:</strong> {{ ticket.created_at|date:"d M Y, H:i" }}</p>
+
+    <p><strong>Last Updated:</strong> {{ ticket.updated_at|date:"d M Y, H:i" }}</p>
+
+    <hr>
+
+    <a href="{% url 'my_tickets' %}" class="btn btn-secondary">
+        Back to My Tickets
+    </a>
+
+</div>
+
+{% endblock %}

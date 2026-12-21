@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Ticket Status | HelpDesk Lite{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Update Ticket Status</h1>
+    <p>Change the progress status of this support request.</p>
+</div>
+
+<div class="card">
+
+    <h2>{{ ticket.title }}</h2>
+
+    <hr>
+
+    <p><strong>Ticket ID:</strong> #{{ ticket.id }}</p>
+
+    <p><strong>Customer:</strong> {{ ticket.created_by.username }}</p>
+
+    <p><strong>Current Status:</strong> {{ ticket.status|title }}</p>
+
+    <hr>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Save Status
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'technician_ticket_detail' ticket.id %}" class="btn btn-secondary">
+        Back to Ticket Details
+    </a>
+
+</div>
+
+{% endblock %}

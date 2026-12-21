@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Technician Dashboard | HelpDesk Lite{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Technician Dashboard</h1>
+    <p>Monitor support tickets and manage technical operations.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-number">{{ total_tickets }}</div>
+        <div class="stat-label">Total Tickets</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ open_tickets }}</div>
+        <div class="stat-label">Open Tickets</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ in_progress_tickets }}</div>
+        <div class="stat-label">In Progress</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ resolved_tickets }}</div>
+        <div class="stat-label">Resolved Tickets</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ assigned_tickets }}</div>
+        <div class="stat-label">My Assigned Tickets</div>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Ticket Management</h2>
+
+    <p>Manage customer support requests and monitor assigned tasks.</p>
+
+    <div class="dashboard-actions">
+
+        <a href="{% url 'all_tickets' %}" class="btn">
+            View All Tickets
+        </a>
+
+        <a href="{% url 'my_assigned_tickets' %}" class="btn">
+            My Assigned Tickets
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

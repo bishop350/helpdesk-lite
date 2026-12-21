@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | HelpDesk Lite{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Welcome Back!</h1>
+
+        <p class="auth-subtitle">
+            Sign in to access your HelpDesk Lite account.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn auth-button">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Assign Ticket | HelpDesk Lite{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Assign Support Ticket</h1>
+    <p>Assign this support request to a technician.</p>
+</div>
+
+<div class="card">
+
+    <h2>{{ ticket.title }}</h2>
+
+    <hr>
+
+    <p><strong>Ticket ID:</strong> #{{ ticket.id }}</p>
+
+    <p><strong>Customer:</strong> {{ ticket.created_by.username }}</p>
+
+    <p><strong>Category:</strong> {{ ticket.category|title }}</p>
+
+    <p><strong>Priority:</strong> {{ ticket.priority|title }}</p>
+
+    <p><strong>Status:</strong> {{ ticket.status|title }}</p>
+
+    <hr>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Assign Technician
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'all_tickets' %}" class="btn btn-secondary">
+        Back to All Tickets
+    </a>
+
+</div>
+
+{% endblock %}
